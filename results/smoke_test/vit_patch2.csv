@@ -1,0 +1,2 @@
+epoch,loss,val_accuracy,time_sec,gpu_memory_gb,train_images
+1,4.731461588541666,1.25,1.1855188000008638,0.027944087982177734,240

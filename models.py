@@ -12,7 +12,7 @@ class VisionTransformer(nn.Module):
         self.num_patches = (32 // patch_size) ** 2
         embed_dim = 64
 
-        # Разделение изображения на патчи
+        #Разделяем изображения на патчи
         self.patch_embed = nn.Conv2d(
             in_channels=3,
             out_channels=embed_dim,
@@ -20,17 +20,17 @@ class VisionTransformer(nn.Module):
             stride=patch_size
         )
 
-        # Специальный токен для классификации
+        #Спец токен для классификации
         self.cls_token = nn.Parameter(
             torch.zeros(1, 1, embed_dim)
         )
 
-        # Позиционная информация о патчах
+        #Позиционная информация о патчах
         self.pos_embed = nn.Parameter(
             torch.randn(1, self.num_patches + 1, embed_dim) * 0.02
         )
 
-        # Основная часть Transformer
+        #Основная часть Transformer
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=embed_dim,
             nhead=4,
@@ -49,7 +49,7 @@ class VisionTransformer(nn.Module):
 
         self.norm = nn.LayerNorm(embed_dim)
 
-        # Предсказание одной из 100 категорий
+        #Предсказание одной из 100 категорий
         self.head = nn.Linear(embed_dim, 100)
 
     def forward(self, x):
@@ -76,7 +76,7 @@ if __name__ == "__main__":
         transform=transforms.ToTensor()
     )
 
-    # Берём 2 изображения для проверки
+    #возьмем 2 изображения для проверки
     images = torch.stack(
         [dataset[i][0] for i in range(2)]
     ).to(device)

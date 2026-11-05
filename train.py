@@ -54,7 +54,7 @@ def main():
 
     print("Device:", device, flush=True)
 
-    # Используем уже скачанный CIFAR-100
+    #Используем CIFAR-100
     dataset = datasets.CIFAR100(
         root=BASE_DIR / "data",
         train=True,
@@ -62,8 +62,8 @@ def main():
         transform=transforms.ToTensor()
     )
 
-    # 45000 изображений для обучения
-    # 5000 изображений для валидации
+    #45000 изображений для обучения
+    #5000 изображений для валидации
     train_data, val_data = random_split(
         dataset,
         [45000, 5000],
@@ -98,7 +98,7 @@ def main():
 
     criterion = nn.CrossEntropyLoss()
 
-    # Ускорение обучения на NVIDIA GPU
+    #Ускорение обучения на NVIDIA GPU
     scaler = torch.amp.GradScaler(
         "cuda",
         enabled=device.type == "cuda"
@@ -170,7 +170,7 @@ def main():
 
         name = f"vit_patch{args.patch_size}"
 
-        # Записываем результаты эксперимента
+        #результаты эксперимента
         csv_path = output_dir / f"{name}.csv"
         write_header = not csv_path.exists()
 
@@ -187,7 +187,7 @@ def main():
                 elapsed, peak_memory, total_images
             ])
 
-        # Сохраняем модель после каждой эпохи
+        #Сохраняем модель после каждой эпохи
         torch.save(
             {
                 "epoch": epoch,

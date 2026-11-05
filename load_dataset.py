@@ -5,7 +5,7 @@ from torch.utils.data import DataLoader
 
 transform = transforms.ToTensor()
 
-# Загружаем CIFAR-100
+#Загружаем CIFAR-100
 train_dataset = datasets.CIFAR100(
     root="./data",
     train=True,
@@ -20,7 +20,7 @@ test_dataset = datasets.CIFAR100(
     transform=transform
 )
 
-# Подготавливаем загрузчик данных
+#загрузчик данных
 train_loader = DataLoader(
     train_dataset,
     batch_size=64,
@@ -35,7 +35,6 @@ print("CUDA:", torch.cuda.is_available())
 images, labels = next(iter(train_loader))
 print("Batch shape:", images.shape)
 
-# Показываем картинку
 plt.imshow(images[0].permute(1, 2, 0).numpy())
 plt.title(train_dataset.classes[labels[0].item()])
 plt.axis("off")

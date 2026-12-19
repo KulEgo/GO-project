@@ -1,0 +1,33 @@
+{
+  "experiment": "tiny_cifar100_scaling_partial_reproduction_NOT_paper_recipe",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch_version": "2.11.0+cu128",
+  "patch_size": 1,
+  "parameters": 5555812,
+  "seed": 42,
+  "split_seed": 42,
+  "train_size": 45000,
+  "validation_size": 5000,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.05,
+  "optimizer": "AdamW",
+  "schedule": "constant LR",
+  "augmentation": "ToTensor only",
+  "evaluated_on": "5000-image held-out split from CIFAR-100 training set; NOT official 10000-image test set",
+  "notes": "Not the 2400-epoch paper training recipe; metrics are for scaling pilot only.",
+  "last_updated_utc": "2026-12-19T15:33:49.342476+00:00",
+  "validation_images_evaluated": 5000,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.096345,
+      "val_acc1_percent": 11.66,
+      "val_acc5_percent": 34.44,
+      "train_seconds": 618.635,
+      "val_seconds": 19.06,
+      "peak_allocated_gib": 2.889,
+      "peak_reserved_gib": 3.201
+    }
+  ]
+}

@@ -38,3 +38,6 @@
 ## Дальнейшие решения
 
 Добавлять новую запись **до изменения протокола** либо при обнаружении отклонения от pre-registration. Указывать дату, альтернативы, обоснование, ответственных и влияние на сопоставимость результатов.
+
+## 2026-12-19 - Reduced-budget experiment
+Decision: replace the planned 5-epoch TinyViT x 3 seeds study with a 300-second equal-wall-clock comparison of simplified ViT patch sizes 1 and 2, seeds 42, 43, 44. Batch=64, AdamW, LR=0.0003, WD=0.05, CIFAR-100 45000/5000. Reason: reduce GPU budget from roughly 3 hours. Alternative: retain the original TinyViT plan. Seed 42 results were already known before this decision; seeds 43 and 44 are new. Prediction: ViT patch=2 will have higher mean Acc@1 at equal training time. Limitation: unequal parameter counts, unequal FLOPs; this does not reproduce paper Table 3.

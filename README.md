@@ -71,3 +71,51 @@ Source code and lightweight output files may be committed. Downloaded data (`dat
 ## Research record
 
 The pilot ran on **2026-11-05**. No earlier Git commit recording the hypotheses was found in either working directory at the time the repository was prepared. Do not present this first commit as proof of preregistration. Any dated, independent preregistration evidence should be documented separately if available.
+
+## Final reduced-budget experiment (2026-12-19)
+
+The main completed experiment is a **partial scaling / equal-wall-clock study**, **not** a full reproduction of Table 3(a) of Nguyen et al. (ICLR 2025).
+
+We compared the existing simplified `VisionTransformer` with `patch_size=2` (90,916 parameters) and `patch_size=1` (139,492 parameters) on CIFAR-100. Each model was trained for **300 seconds** on an NVIDIA RTX 5060 Laptop GPU with **three seeds: 42, 43, 44**.
+
+- Data: CIFAR-100, fixed 45,000/5,000 train/held-out validation split with split seed 42; **not the official test split**.
+- Batch size: 64; optimizer: AdamW; LR: `3e-4`; weight decay: `0.05`.
+- Environment used: Windows, Python 3.12, PyTorch `2.11.0+cu128`, torchvision `0.26.0+cu128`.
+- Each row below reports the mean and **sample standard deviation** over 3 runs.
+
+| Metric | ViT 2x2 | Pixel ViT 1x1 |
+|---|---:|---:|
+| Validation Top-1 accuracy | **35.25% ± 0.54%** | 27.54% ± 0.30% |
+| Validation Top-5 accuracy | **65.96% ± 0.51%** | 57.33% ± 0.27% |
+| Mean training steps in 300 seconds | 22,942 | 5,862 |
+| PyTorch peak allocated GPU memory | 0.097 GiB | 0.320 GiB |
+
+The mean Top-1 gap was **+7.71 percentage points in favor of the 2x2-patch model**. This result characterizes the selected **fixed-time, reduced-capacity** setting only. It cannot confirm or refute the ICLR paper's full-scale result: model sizes are not matched, 300 seconds is not equal FLOPs, the original training recipe was not reproduced, and evaluation used a held-out subset rather than the official CIFAR-100 test set.
+
+### Reproduction (Windows PowerShell)
+
+Install the project's dependencies and make the CIFAR-100 training dataset available in `data/`. From the repository root, run these commands separately for each `seed` in `42`, `43`, `44`:
+
+```powershell
+.\.venv_clean\Scripts\python.exe .\compare_equal_time.py --patch-size 2 --minutes 5 --seed 42
+.\.venv_clean\Scripts\python.exe .\compare_equal_time.py --patch-size 1 --minutes 5 --seed 42
+```
+
+Change `--seed` to `43` and `44` for the remaining four runs. Then aggregate the results:
+
+```powershell
+.\.venv_clean\Scripts\python.exe .\summarize_equal_time.py
+```
+
+The reproducibility bundle is in [`results/equal_time/`](results/equal_time/): six raw run JSON files, `summary_runs.csv`, `summary.md`, [`accuracy_by_seed.png`](results/equal_time/accuracy_by_seed.png), and [`accuracy_mean_sd.png`](results/equal_time/accuracy_mean_sd.png). The summarizer does not retrain the models.
+
+### Additional feasibility checks
+
+A separate reconstructed `TinyViT` architecture (12 layers, width 192, 12 heads, about 5.4–5.6M parameters) was benchmarked and trained for initial epochs using `benchmark_tiny.py` and `train_tiny.py`. The 2x2 model reached 29.90% Top-1 after five epochs (seed 42), whereas the 1x1 model was trained for only one epoch. **These unequal-epoch results are not a balanced accuracy comparison.** They are included as a hardware feasibility demonstration, not as the primary three-seed result.
+
+Protocol changes, including the decision to shorten training after the original seed-42 pilot, are documented in [`DECISIONS.md`](DECISIONS.md). The earlier 5-epoch × 3-seed TinyViT plan was superseded by the fixed-time study.
+
+### AI disclosure
+
+ChatGPT was used as a support tool during code development, result analysis and report drafting. The numeric results were obtained from actual local scripts and archived JSON logs. Verify and adapt this disclosure to the contributors' actual work before submitting.
+

@@ -16,7 +16,7 @@
   "augmentation": "ToTensor only",
   "evaluated_on": "5000-image held-out split from CIFAR-100 training set; NOT official 10000-image test set",
   "notes": "Not the 2400-epoch paper training recipe; metrics are for scaling pilot only.",
-  "last_updated_utc": "2026-12-19T15:21:43.187288+00:00",
+  "last_updated_utc": "2026-12-19T15:43:36.077448+00:00",
   "validation_images_evaluated": 5000,
   "history": [
     {
@@ -26,6 +26,46 @@
       "val_acc5_percent": 36.28,
       "train_seconds": 87.542,
       "val_seconds": 3.081,
+      "peak_allocated_gib": 0.798,
+      "peak_reserved_gib": 0.988
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.454752,
+      "val_acc1_percent": 19.22,
+      "val_acc5_percent": 46.48,
+      "train_seconds": 89.818,
+      "val_seconds": 3.204,
+      "peak_allocated_gib": 0.798,
+      "peak_reserved_gib": 0.988
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.158302,
+      "val_acc1_percent": 24.72,
+      "val_acc5_percent": 54.0,
+      "train_seconds": 91.094,
+      "val_seconds": 3.207,
+      "peak_allocated_gib": 0.798,
+      "peak_reserved_gib": 0.988
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.925295,
+      "val_acc1_percent": 28.36,
+      "val_acc5_percent": 58.54,
+      "train_seconds": 92.283,
+      "val_seconds": 3.295,
+      "peak_allocated_gib": 0.798,
+      "peak_reserved_gib": 0.988
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.729506,
+      "val_acc1_percent": 29.9,
+      "val_acc5_percent": 60.86,
+      "train_seconds": 93.329,
+      "val_seconds": 3.31,
       "peak_allocated_gib": 0.798,
       "peak_reserved_gib": 0.988
     }

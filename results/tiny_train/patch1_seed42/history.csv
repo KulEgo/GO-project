@@ -1,0 +1,2 @@
+epoch,train_loss,val_acc1_percent,val_acc5_percent,train_seconds,val_seconds,peak_allocated_gib,peak_reserved_gib
+1,4.096345,11.66,34.44,618.635,19.06,2.889,3.201

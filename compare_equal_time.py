@@ -1,13 +1,11 @@
-r"""Pilot comparison of two existing VisionTransformer configurations.
+comparison of two existing VisionTransformer configurations.
 
-Measures validation accuracy after an equal TRAINING wall-clock budget.
-This is NOT a reproduction of the paper and NOT an equal-FLOPs experiment.
-Run only after committing the pre-registered expectations.
+
 
 Examples (PowerShell, from the project root):
     .\.venv_clean\Scripts\python.exe .\compare_equal_time.py --patch-size 2 --minutes 5
     .\.venv_clean\Scripts\python.exe .\compare_equal_time.py --patch-size 1 --minutes 5
-"""
+
 
 import argparse
 import json

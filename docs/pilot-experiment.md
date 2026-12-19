@@ -4,7 +4,7 @@
 **Date:** 2026-11-05 (UTC)  
 **Status:** Completed exploratory pilot (not paper replication)
 
-## Question
+## the main Question
 
 Under the same five-minute training-time budget on one GPU, how do simplified ViT models with 2×2 patches and individual-pixel tokens compare on CIFAR-100 validation accuracy?
 
@@ -58,8 +58,4 @@ This is a *pilot*, not a reproduction of the paper's original configurations. Th
 
 The experiment took place on 2026-11-05. When preparing the first GitHub upload, no prior Git commit was found in the old OneDrive repository or the new working directory. The first GitHub commit must not be described as a preregistration commit preceding the completed experiment. If a hypothesis had been recorded earlier in a separate dated document, cite that record accurately; otherwise treat this comparison as exploratory and preregister follow-up tests before running them.
 
-## Next steps
-
-1. Repeat the pilot with multiple seeds and retain all resulting output files.
-2. Distinguish wall-clock-limited comparisons from matched-parameter, matched-FLOPs and matched-epoch experiments.
-3. Document deviations from the original paper's setup, and evaluate feasibility of the original reproduction with available hardware.
+## Next step
